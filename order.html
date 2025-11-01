@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Red Ball Pizza — Order</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="js/form.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Red Ball Pizza</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="order.html" aria-current="page">Order</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>Build Your Pizza</h2>
+    <p class="muted">All fields marked with <span class="req" aria-hidden="true">*</span> are required.</p>
+
+    <form id="pizzaForm" action="#" method="post" novalidate>
+      <!-- Customer Information -->
+      <fieldset>
+        <legend>Customer Information</legend>
+
+        <div class="field">
+          <label for="custName">Full name <span class="req" title="required">*</span></label>
+          <input id="custName" name="custName" type="text" placeholder="e.g., Manny Portillo" required autocomplete="name" />
+        </div>
+
+        <div class="field two-col">
+          <div>
+            <label for="email">Email <span class="req" title="required">*</span></label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+          <div>
+            <label for="phone">Phone <span class="req" title="required">*</span></label>
+            <input id="phone" name="phone" type="tel" placeholder="864-555-1234"
+                   pattern="\d{3}-\d{3}-\d{4}" inputmode="tel" required />
+            <small class="help">Format: 864-555-1234</small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="street">Street address <span class="req" title="required">*</span></label>
+          <input id="street" name="street" type="text" placeholder="123 Main" required list="streetSuffixes" autocomplete="address-line1" />
+          <datalist id="streetSuffixes">
+            <option value="St"></option>
+            <option value="Ave"></option>
+            <option value="Rd"></option>
+            <option value="Blvd"></option>
+            <option value="Ln"></option>
+            <option value="Dr"></option>
+          </datalist>
+        </div>
+
+        <div class="field three-col">
+          <div>
+            <label for="city">City <span class="req" title="required">*</span></label>
+            <input id="city" name="city" type="text" required autocomplete="address-level2" />
+          </div>
+          <div>
+            <label for="state">State <span class="req" title="required">*</span></label>
+            <select id="state" name="state" required autocomplete="address-level1">
+              <option value="" selected disabled>Choose…</option>
+              <option>SC</option>
+              <option>NC</option>
+              <option>GA</option>
+            </select>
+          </div>
+          <div>
+            <label for="zip">ZIP <span class="req" title="required">*</span></label>
+            <input id="zip" name="zip" type="text" required pattern="\d{5}" maxlength="5" inputmode="numeric" />
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Order Details -->
+      <fieldset>
+        <legend>Order Details</legend>
+
+        <div class="field">
+          <label for="size">Size <span class="req" title="required">*</span></label>
+          <select id="size" name="size" required>
+            <option value="" selected disabled>Choose size…</option>
+            <option value="S">Small</option>
+            <option value="M">Medium</option>
+            <option value="L">Large</option>
+            <option value="XL">Extra Large</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span class="label">Crust <span class="req" title="required">*</span></span>
+          <div class="options">
+            <label><input type="radio" name="crust" value="handtossed" required /> Hand‑Tossed</label>
+            <label><input type="radio" name="crust" value="thin" /> Thin</label>
+            <label><input type="radio" name="crust" value="deepdish" /> Deep Dish</label>
+            <label><input type="radio" name="crust" value="glutenfree" /> Gluten‑Free</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">Toppings</span>
+          <div class="options">
+            <label><input type="checkbox" name="topPep" value="pepperoni" /> Pepperoni</label>
+            <label><input type="checkbox" name="topSaus" value="sausage" /> Sausage</label>
+            <label><input type="checkbox" name="topMush" value="mushroom" /> Mushroom</label>
+            <label><input type="checkbox" name="topOnion" value="onion" /> Onion</label>
+            <label><input type="checkbox" name="topOlive" value="olive" /> Black Olives</label>
+            <label><input type="checkbox" name="topPine" value="pineapple" /> Pineapple</label>
+          </div>
+        </div>
+
+        <div class="field two-col">
+          <div>
+            <label for="qty">Quantity</label>
+            <input id="qty" name="qty" type="number" min="1" max="20" step="1" value="1" />
+          </div>
+          <div>
+            <label for="time">Target delivery time (mins)</label>
+            <input id="time" name="time" type="range" min="15" max="90" step="5" value="30" />
+            <output id="timeOut" for="time">30</output>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes">Special instructions</label>
+          <textarea id="notes" name="notes" rows="4" cols="40" placeholder="Add gate code, allergies, etc."></textarea>
+        </div>
+      </fieldset>
+
+      <!-- Terms & Submit -->
+      <fieldset>
+        <legend>Review & Submit</legend>
+        <div class="field">
+          <label>
+            <input id="agree" name="agree" type="checkbox" required />
+            I confirm my information is correct and I agree to the terms.
+            <span class="req" title="required">*</span>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn">Submit Order</button>
+          <button type="reset" class="btn btn-outline">Reset</button>
+        </div>
+      </fieldset>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <small>&copy; <span id="year"></span> Red Ball Pizza — Student Project</small>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

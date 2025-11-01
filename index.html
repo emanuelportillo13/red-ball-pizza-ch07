@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Red Ball Pizza — Home</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Red Ball Pizza</h1>
+    <nav>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="order.html">Order</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Hot. Fresh. Fast.</h2>
+      <p>Welcome to Red Ball Pizza. Order your custom pie in minutes.</p>
+      <p><a class="btn" href="order.html">Start Your Order</a></p>
+    </section>
+
+    <section class="info">
+      <h3>About</h3>
+      <p>This site is a Chapter 07 Guided Practice project demonstrating HTML5 forms, fieldsets, validation, and widgets.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>&copy; <span id="year"></span> Red Ball Pizza — Student Project</small>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

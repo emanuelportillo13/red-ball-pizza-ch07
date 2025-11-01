@@ -1,0 +1,96 @@
+/* styles.css — Red Ball Pizza (Chapter 7) */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; line-height: 1.4; }
+
+.site-header, .site-footer {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+.site-footer { border-top: 1px solid #e5e7eb; border-bottom: none; }
+
+.site-header h1 { margin: 0 0 .25rem 0; font-size: 1.5rem; }
+nav a { margin-right: .75rem; text-decoration: none; }
+nav a[aria-current="page"] { font-weight: 600; }
+
+.container { max-width: 900px; margin: 0 auto; padding: 1.25rem; }
+
+.hero {
+  padding: 2rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.btn {
+  display: inline-block;
+  padding: .6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #111827;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-outline {
+  background: #fff;
+}
+
+.muted { color: #6b7280; }
+
+/* Form layout */
+form { display: grid; gap: 1rem; }
+fieldset { border: 1px solid #e5e7eb; padding: 1rem; border-radius: 12px; }
+legend { padding: 0 .5rem; font-weight: 600; }
+
+.field { display: grid; gap: .35rem; margin-block: .25rem; }
+.field.two-col { grid-template-columns: 1fr 1fr; gap: 1rem; }
+.field.three-col { grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+.label { font-weight: 600; }
+
+.options { display: grid; gap: .35rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="range"],
+input[type="url"],
+textarea,
+select {
+  padding: .55rem .6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+
+textarea { resize: vertical; }
+
+.help { color: #6b7280; font-size: .875rem; }
+
+.req { color: #dc2626; font-weight: 700; }
+
+.actions { display: flex; gap: .75rem; }
+
+/* Placeholder color cross-browser */
+::placeholder { color: rgb(255, 151, 151); }
+input::-moz-placeholder { color: rgb(255, 151, 151); }
+input::-webkit-input-placeholder { color: rgb(255, 151, 151); }
+
+/* Constraint validation visuals */
+input:required:invalid,
+select:required:invalid,
+textarea:required:invalid {
+  border-color: #ef4444;
+}
+input:required:valid,
+select:required:valid,
+textarea:required:valid {
+  border-color: #10b981;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .field.two-col, .field.three-col { grid-template-columns: 1fr; }
+}
